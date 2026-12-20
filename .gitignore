@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+captures/
+.cxx/
+.externalNativeBuild/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing keys must never be committed.
+*.jks
+*.keystore
+keystore.properties

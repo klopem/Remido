@@ -1,0 +1,4 @@
+# Keep the Gradle start scripts working on every platform, whatever the local Git settings.
+/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
