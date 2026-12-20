@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Shutterproof" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+
+    <!-- The capture screen is always dark so the viewfinder never flashes white. -->
+    <style name="Theme.Shutterproof.Capture" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

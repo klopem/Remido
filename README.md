@@ -1,1 +1,110 @@
-# Remido
+# Shutterproof
+
+One-tap, timestamped photo proof for the things you always double-check: the stove, the
+front door, the hair straightener, where you parked. Snap it once and stop wondering.
+
+- **One tap from anywhere:** home-screen widgets, a Quick Settings tile and launcher shortcuts
+  open the camera straight on the right checkpoint. The volume keys work as a shutter.
+- **The shutter says what you're proving:** the button reads "Stove is OFF", so every photo
+  answers one question.
+- **Leaving routine:** checks every routine checkpoint in one go as you head out.
+- **Never stale:** a proof counts only until it expires, and its day and time are always shown
+  with it, so an old photo can't pass for today's.
+- **Photos delete themselves:** "until the day ends" proofs go when a new day starts (4 a.m. by
+  default, and never sooner than 12 hours after the photo). "Until I clear it" proofs, for
+  parking spots and lockers, stay until you clear them.
+
+## Privacy
+
+Shutterproof is built so it *cannot* leak your photos:
+
+| What | How |
+| --- | --- |
+| No network access | `INTERNET` is stripped from the merged manifest (`tools:node="remove"`), and the `verify<Variant>NoInternet` Gradle task fails any build whose merged manifest requests it. |
+| No gallery, no shared storage | Photos live in the app's private `files/proofs` folder. No storage permission is requested. |
+| No metadata | Photos are re-encoded from a bitmap, so they carry no EXIF (no location, no device details). |
+| No backups or phone transfers | `allowBackup="false"` plus data-extraction rules that exclude everything. |
+| No Recents thumbnails | On Android 13+ the app's screens are hidden from the Recents preview. |
+| Automatic deletion | An inexact alarm deletes each proof when it expires, with a periodic WorkManager job as a safety net. The UI never relies on deletion having happened. |
+
+**Permissions:** `CAMERA` is the only runtime permission. `RECEIVE_BOOT_COMPLETED` re-arms
+deletion after a reboot. WorkManager (used by the Glance widgets) also adds `WAKE_LOCK`,
+`FOREGROUND_SERVICE` and `ACCESS_NETWORK_STATE`. None of these allow network access.
+
+## Build
+
+Requirements: JDK 17 or newer and the Android SDK with platform 36 (Android Studio installs
+both). Then:
+
+```bash
+./gradlew assembleDebug
+```
+
+The APK is in `app/build/outputs/apk/debug/`. Run the checks with:
+
+```bash
+./gradlew testDebugUnitTest lintDebug
+```
+
+The tests run on the JVM, so they need no device or emulator. The screen tests save screenshots
+to `app/build/screenshots/`.
+
+### Release APK
+
+1. Create a signing key once and keep it safe; you need the same key for every update:
+
+   ```bash
+   keytool -genkeypair -v -keystore shutterproof-release.jks -alias shutterproof -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
+2. Create `keystore.properties` in the project root (it is in `.gitignore`, never commit it):
+
+   ```properties
+   storeFile=shutterproof-release.jks
+   storePassword=…
+   keyAlias=shutterproof
+   keyPassword=…
+   ```
+
+3. Build:
+
+   ```bash
+   ./gradlew assembleRelease
+   ```
+
+   The signed, minified APK is in `app/build/outputs/apk/release/`.
+
+Before you distribute it, change `applicationId` in `app/build.gradle.kts` to a package name
+you control. Google's Android developer verification, rolling out from September 2026, ties
+sideloaded apps to a verified developer and package name; check its current status before
+publishing.
+
+## How it fits together
+
+```
+app/src/main/java/app/shutterproof/
+├── domain/        Expiry rules, checkpoint state, presets (pure Kotlin, unit-tested)
+├── data/          Room database, photo storage, settings (DataStore), CheckRepository
+├── capture/       CaptureActivity: CameraX screen for one checkpoint or the routine
+├── ui/            Compose screens: board, viewer, checkpoints, editor, settings, onboarding
+├── widget/        Glance widgets: status list and a 1×1 one-tap button
+├── tile/          Quick Settings tile
+├── shortcuts/     Launcher shortcuts
+└── housekeeping/  Expiry alarm, boot/time-zone receivers, safety-net worker
+```
+
+- `CheckRepository` is the only code that changes data. After each change it asks
+  `Housekeeping` to re-arm the alarm and refresh widgets, the tile and shortcuts.
+- `CaptureActivity` runs in its own task and stays out of Recents, so closing it returns you to
+  the home screen or app you came from.
+- Unit tests cover the expiry rules, including daylight-saving changes. Screen tests
+  (Robolectric) render the board, viewer, editor, settings and onboarding with sample data.
+- Suggested emoji are limited to ones the phone's own font can draw, because widgets, the tile
+  and shortcuts are drawn by the system and would show newer emoji as empty boxes.
+
+## Ideas for later
+
+- Optional app lock (biometric) for the viewer.
+- A short history ("checked 3 times today") without keeping old photos.
+- Location-based reminder to run the Leaving routine.
+- Wear OS tile.

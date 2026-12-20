@@ -1,0 +1,171 @@
+<resources>
+    <string name="app_name">Shutterproof</string>
+    <string name="leaving">Leaving</string>
+
+    <!-- Time -->
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="day_and_time">%1$s %2$s</string>
+    <string name="just_now">just now</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit_checkpoints">Edit checkpoints</string>
+    <string name="action_settings">Settings</string>
+
+    <!-- Today board -->
+    <string name="board_title">Today</string>
+    <string name="board_empty_title">Nothing to check yet</string>
+    <string name="board_empty_body">Add the things you usually double-check, like the stove, the front door or the straightener.</string>
+    <string name="board_add_checkpoint">Add a checkpoint</string>
+    <string name="status_checked">%1$s · %2$s</string>
+    <string name="status_not_today">Not checked today</string>
+    <string name="status_last">Last: %1$s</string>
+    <string name="status_none">Nothing saved</string>
+    <string name="status_no_photo">Logged without a photo</string>
+    <string name="card_action_view">view proof</string>
+    <string name="card_action_check">take a proof photo</string>
+
+    <!-- Proof viewer -->
+    <string name="viewer_check_again">Check again</string>
+    <string name="viewer_check_now">Take a proof photo</string>
+    <string name="viewer_clear">Clear</string>
+    <string name="viewer_no_photo">Logged without a photo</string>
+
+    <!-- Checkpoint list and editor -->
+    <string name="manage_title">Checkpoints</string>
+    <string name="manage_add">Add checkpoint</string>
+    <string name="manage_move_up">Move %1$s up</string>
+    <string name="manage_move_down">Move %1$s down</string>
+    <string name="manage_in_routine">In the Leaving routine</string>
+    <string name="manage_until_cleared">Kept until cleared</string>
+    <string name="editor_title_new">New checkpoint</string>
+    <string name="editor_title_edit">Edit checkpoint</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_name">Name</string>
+    <string name="editor_name_placeholder">Stove</string>
+    <string name="editor_icon">Icon</string>
+    <string name="editor_icon_custom">Or type any emoji</string>
+    <string name="editor_statement">Shutter button says</string>
+    <string name="statement_off">%1$s is OFF</string>
+    <string name="statement_locked">%1$s is LOCKED</string>
+    <string name="statement_unplugged">%1$s is UNPLUGGED</string>
+    <string name="statement_closed">%1$s is CLOSED</string>
+    <string name="editor_expiry">Keep the proof</string>
+    <string name="editor_expiry_day">Until the day ends</string>
+    <string name="editor_expiry_day_desc">Resets overnight, but always lasts at least 12 hours.</string>
+    <string name="editor_expiry_cleared">Until I clear it</string>
+    <string name="editor_expiry_cleared_desc">For parking spots, lockers and hotel rooms.</string>
+    <string name="editor_in_routine">Part of the Leaving routine</string>
+    <string name="editor_in_routine_desc">Checked in one go when you head out.</string>
+    <string name="editor_delete">Delete checkpoint</string>
+    <string name="editor_delete_title">Delete “%1$s”?</string>
+    <string name="editor_delete_body">Its proof photo is deleted too.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_day_start">New day starts at</string>
+    <string name="settings_day_start_desc">Proofs kept “until the day ends” are deleted at this time.</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_add_widget">Add the home-screen widget</string>
+    <string name="settings_add_tile">Add the Quick Settings tile</string>
+    <string name="settings_delete_all">Delete all proofs now</string>
+    <string name="settings_delete_all_title">Delete all proofs?</string>
+    <string name="settings_delete_all_body">Every proof photo and check time is deleted. Your checkpoints stay.</string>
+    <string name="settings_privacy_title">Private by design</string>
+    <string name="settings_privacy_body">Shutterproof has no internet permission, so it can’t upload anything. Photos stay in the app’s private storage, are left out of backups and phone transfers, and are deleted when they expire.</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Snap it once, stop wondering.</string>
+    <string name="onboarding_point_capture">One tap takes a timestamped photo that says “Stove is OFF”.</string>
+    <string name="onboarding_point_glance">A glance at your home screen shows what you checked, and when.</string>
+    <string name="onboarding_point_expire">Photos delete themselves once they’re no longer useful.</string>
+    <string name="onboarding_point_private">No internet access. Nothing ever leaves your phone.</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_pick_title">What do you double-check?</string>
+    <string name="onboarding_pick_body">Pick a few to start with. You can change them any time.</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_camera_title">Camera access</string>
+    <string name="onboarding_camera_body">Shutterproof takes photos inside the app and never shares them. You can also log a check without a photo.</string>
+    <string name="onboarding_camera_allow">Allow camera</string>
+    <string name="onboarding_camera_granted">Camera access is on</string>
+    <string name="onboarding_not_now">Not now</string>
+    <string name="onboarding_quick_title">Check in one tap</string>
+    <string name="onboarding_quick_body">Add the widget or the Quick Settings tile so a check takes a second. Long-pressing the app icon also gives you shortcuts.</string>
+    <string name="onboarding_done">Done</string>
+
+    <!-- Preset checkpoints -->
+    <string name="preset_front_door">Front door</string>
+    <string name="preset_front_door_statement">Front door is LOCKED</string>
+    <string name="preset_stove">Stove</string>
+    <string name="preset_stove_statement">Stove is OFF</string>
+    <string name="preset_straightener">Straightener</string>
+    <string name="preset_straightener_statement">Straightener is UNPLUGGED</string>
+    <string name="preset_windows">Windows</string>
+    <string name="preset_windows_statement">Windows are CLOSED</string>
+    <string name="preset_back_door">Back door</string>
+    <string name="preset_back_door_statement">Back door is LOCKED</string>
+    <string name="preset_garage">Garage</string>
+    <string name="preset_garage_statement">Garage is CLOSED</string>
+    <string name="preset_parking">Parking</string>
+    <string name="preset_parking_statement">Parked here</string>
+
+    <!-- Capture -->
+    <string name="capture_close">Close</string>
+    <string name="capture_progress">%1$d of %2$d</string>
+    <string name="capture_take_photo_cd">%1$s. Take photo.</string>
+    <string name="capture_log_cd">%1$s. Log without a photo.</string>
+    <string name="capture_log_without_photo">Log without photo</string>
+    <string name="capture_skip">Skip</string>
+    <string name="capture_torch_on">Turn on torch</string>
+    <string name="capture_torch_off">Turn off torch</string>
+    <string name="capture_saved">%1$s saved</string>
+    <string name="capture_error">Couldn’t save that. Try again.</string>
+    <string name="capture_no_permission_title">Camera access is off</string>
+    <string name="capture_no_permission_body">Allow the camera to take proof photos, or log this check without one.</string>
+    <string name="capture_allow">Allow camera</string>
+    <string name="capture_open_settings">Open settings</string>
+    <string name="capture_no_camera">This device has no camera. You can still log checks without a photo.</string>
+    <string name="capture_empty_title">Your Leaving routine is empty</string>
+    <string name="capture_empty_body">Open Shutterproof and add checkpoints to the routine.</string>
+    <string name="capture_open_app">Open Shutterproof</string>
+    <plurals name="capture_done_all">
+        <item quantity="one">Checked</item>
+        <item quantity="other">All %1$d checked</item>
+    </plurals>
+    <string name="capture_done_none">Nothing checked</string>
+
+    <!-- Widgets -->
+    <string name="widget_status_label">Shutterproof status</string>
+    <string name="widget_status_description">See what you checked and when, and start the Leaving routine.</string>
+    <string name="widget_button_label">Shutterproof one-tap check</string>
+    <string name="widget_button_description">A one-tap proof photo for a single checkpoint.</string>
+    <string name="widget_empty">Add checkpoints in the app.</string>
+    <string name="widget_not_today">Not today</string>
+    <string name="widget_set_up">Set up</string>
+    <string name="widget_checked">✓ %1$s</string>
+    <string name="widget_checked_cd">%1$s, checked %2$s</string>
+    <string name="widget_unchecked_cd">%1$s, not checked today</string>
+    <string name="widget_pick_title">Choose a checkpoint</string>
+    <string name="widget_pick_empty">Add a checkpoint in Shutterproof first.</string>
+
+    <!-- Quick Settings tile and shortcuts -->
+    <string name="tile_label">Leaving check</string>
+    <string name="tile_subtitle_setup">Set up in the app</string>
+    <string name="tile_subtitle_all">All checked</string>
+    <!-- %1$d checked out of %2$d; the quantity is the total. -->
+    <plurals name="progress_checked">
+        <item quantity="one">%1$d of %2$d checked</item>
+        <item quantity="other">%1$d of %2$d checked</item>
+    </plurals>
+    <string name="shortcut_routine_short">Leaving</string>
+    <string name="shortcut_routine_long">Start the Leaving routine</string>
+    <string name="shortcut_check_long">Check %1$s</string>
+    <string name="shortcut_disabled">This checkpoint was deleted</string>
+</resources>

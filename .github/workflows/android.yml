@@ -1,0 +1,39 @@
+name: Android CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Basic caching is free for all repositories. The default (enhanced) caching is free only
+      # for public repositories; for private ones it is a preview.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      # Also runs verifyDebugNoInternet, which fails if the APK could reach the network.
+      - name: Build, test and lint
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shutterproof-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      # Kept when tests fail too, to see what the screens looked like.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screen-test-screenshots
+          path: app/build/screenshots/
+          if-no-files-found: ignore
