@@ -28,7 +28,7 @@ android {
     defaultConfig {
         // Change this to a package name you control before registering the app for
         // Android developer verification or distributing it.
-        applicationId = "app.shutterproof"
+        applicationId = "io.github.klopem.shutterproof"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

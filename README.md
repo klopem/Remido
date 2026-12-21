@@ -3,6 +3,9 @@
 One-tap, timestamped photo proof for the things you always double-check: the stove, the
 front door, the hair straightener, where you parked. Snap it once and stop wondering.
 
+**[Download the APK](https://github.com/klopem/Remido/raw/main/apk/shutterproof.apk)** (version 0.1.0, 3.6 MB, Android 8.0 or later) ·
+[How to install](#install)
+
 - **One tap from anywhere:** home-screen widgets, a Quick Settings tile and launcher shortcuts
   open the camera straight on the right checkpoint. The volume keys work as a shutter.
 - **The shutter says what you're proving:** the button reads "Stove is OFF", so every photo
@@ -13,6 +16,22 @@ front door, the hair straightener, where you parked. Snap it once and stop wonde
 - **Photos delete themselves:** "until the day ends" proofs go when a new day starts (4 a.m. by
   default, and never sooner than 12 hours after the photo). "Until I clear it" proofs, for
   parking spots and lockers, stay until you clear them.
+
+## Install
+
+1. On your phone, tap **[Download the APK](https://github.com/klopem/Remido/raw/main/apk/shutterproof.apk)**, then open the downloaded file.
+2. If Android asks, allow installing apps from your browser or Files app, then tap **Install**.
+3. If Google Play Protect warns about an unknown app, tap **More details**, then
+   **Install anyway**.
+
+This is an early version that hasn't been tested on many phones yet.
+
+In Brazil, Indonesia, Singapore and Thailand, Android blocks apps from unregistered developers
+by default. There, install it from a computer with `adb install shutterproof.apk`, or turn on
+Android's one-time "advanced flow" for apps from unverified developers.
+
+Signing certificate SHA-256:
+`06:51:B5:E5:8C:2C:14:E3:43:49:A5:82:3C:83:17:31:DA:65:61:16:B0:E2:D7:5B:22:A7:A1:AE:52:A5:52:7E`
 
 ## Privacy
 
@@ -33,7 +52,7 @@ deletion after a reboot. WorkManager (used by the Glance widgets) also adds `WAK
 
 ## Build
 
-Requirements: JDK 17 or newer and the Android SDK with platform 36 (Android Studio installs
+Requirements: JDK 17 or newer and the Android SDK with platform 37.2 (Android Studio installs
 both). Then:
 
 ```bash
@@ -51,13 +70,11 @@ to `app/build/screenshots/`.
 
 ### Release APK
 
-1. Create a signing key once and keep it safe; you need the same key for every update:
+Every release must be signed with the same key, or it won't install over the previous version.
+Keep the key file and its password outside the repository, and never commit them.
 
-   ```bash
-   keytool -genkeypair -v -keystore shutterproof-release.jks -alias shutterproof -keyalg RSA -keysize 4096 -validity 10000
-   ```
-
-2. Create `keystore.properties` in the project root (it is in `.gitignore`, never commit it):
+1. For an update, raise `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Put the key file and `keystore.properties` in the project root (both are in `.gitignore`):
 
    ```properties
    storeFile=shutterproof-release.jks
@@ -66,18 +83,26 @@ to `app/build/screenshots/`.
    keyPassword=…
    ```
 
+   For a fork, create your own key instead:
+
+   ```bash
+   keytool -genkeypair -v -keystore shutterproof-release.jks -alias shutterproof -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
 3. Build:
 
    ```bash
    ./gradlew assembleRelease
    ```
 
-   The signed, minified APK is in `app/build/outputs/apk/release/`.
+4. Copy `app/build/outputs/apk/release/app-release.apk` to `apk/shutterproof.apk`, which the
+   download link points to, and commit it.
 
-Before you distribute it, change `applicationId` in `app/build.gradle.kts` to a package name
-you control. Google's Android developer verification, rolling out from September 2026, ties
-sideloaded apps to a verified developer and package name; check its current status before
-publishing.
+The package name is `io.github.klopem.shutterproof`. Keep it: Android treats a different package
+name as a different app. Google's Android developer verification ties sideloaded apps to a
+registered developer and package name. It applies in Brazil, Indonesia, Singapore and Thailand
+since September 30, 2026, and worldwide from 2027; register before then, or people will need
+`adb` or Android's advanced flow to install the app.
 
 ## How it fits together
 
