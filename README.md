@@ -4,7 +4,7 @@ One-tap, timestamped photo proof for the things you always double-check: the sto
 front door, the hair straightener, where you parked. Snap it once and stop wondering.
 
 **[Download the APK](https://github.com/klopem/Remido/raw/main/apk/shutterproof.apk)** (version 0.1.0, 3.6 MB, Android 8.0 or later) ·
-[How to install](#install)
+[How to install](#install) · [All releases](https://github.com/klopem/Remido/releases)
 
 - **One tap from anywhere:** home-screen widgets, a Quick Settings tile and launcher shortcuts
   open the camera straight on the right checkpoint. The volume keys work as a shutter.
@@ -97,6 +97,9 @@ Keep the key file and its password outside the repository, and never commit them
 
 4. Copy `app/build/outputs/apk/release/app-release.apk` to `apk/shutterproof.apk`, which the
    download link points to, and commit it.
+5. To add it to the [releases page](https://github.com/klopem/Remido/releases), open the
+   **Actions** tab, choose **Publish release** and click **Run workflow**. It checks the APK's
+   version and signing key, then creates the release with the APK attached.
 
 The package name is `io.github.klopem.shutterproof`. Keep it: Android treats a different package
 name as a different app. Google's Android developer verification ties sideloaded apps to a
